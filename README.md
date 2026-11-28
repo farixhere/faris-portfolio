@@ -46,7 +46,7 @@ Sociology studies people in groups, so the site is built around a crowd. Hundred
 - **Contact form** with input checks. If sending fails, it offers the email address instead.
 - **Phone friendly.** Fewer dots on narrow screens and layouts that stack.
 - **Accessibility.** Skip link, visible keyboard focus, labelled form fields, and still dots for people who prefer reduced motion.
-- **Light on third parties.** The public page loads no external scripts or fonts.
+- **Light on third parties.** Neither the public page nor the dashboard loads external scripts or fonts.
 
 ## Tech stack
 
@@ -54,7 +54,7 @@ Sociology studies people in groups, so the site is built around a crowd. Hundred
 | --- | --- |
 | Page | HTML, CSS, JavaScript modules |
 | Animation | Canvas 2D, written by hand |
-| Data | Supabase (Postgres, REST API, Auth) |
+| Data | Supabase (Postgres, REST API, Auth), called with `fetch` |
 | Fonts | Bricolage Grotesque and Instrument Sans, self-hosted |
 | Hosting | GitHub Pages |
 
@@ -121,34 +121,30 @@ There are 620 dots on screens up to 800px wide and 1300 on wider ones, set by `C
 
 ## Editing content
 
-Open [`admin.html`](https://farixhere.github.io/faris-portfolio/admin.html) and sign in with the admin account. Reload the public page to see changes.
+Open [`admin.html`](https://farixhere.github.io/faris-portfolio/admin.html) and sign in with the admin email and password. Reloading the dashboard signs you out. Reload the public page to see changes.
 
 | Dashboard tab | What it changes |
 | --- | --- |
-| Overview | Counts of projects, notes, messages and skills |
+| Overview | Unread messages and content counts |
 | Profile | Name, email, bio and social links |
 | Skills | "My toolbox" |
 | Now | "On my mind now" |
 | Projects | Project chapters and the project list |
-| Blog | "Notes" (hidden until one is published) |
-| FAQ | "Questions people ask" |
-| Inbox | Messages from the contact form |
+| Notes | "Notes" (hidden until one is published) |
+| Questions | "Questions people ask" |
+| Inbox | Read, reply to and delete contact messages |
 
 ### Writing rules
 
 - **Bio:** each new line starts a paragraph. The first two show; the rest sit behind "Read the rest".
-- **Skills:** the *Label* groups them. `Using`, `Learning` and `Exploring` appear in that order, followed by any other labels.
-- **Project order:** lower numbers show first.
+- **Skills:** the *Group* field groups them. `Using`, `Learning` and `Exploring` appear in that order, followed by any other labels.
+- **Position:** lower numbers show first.
 - **Project category:** `WEB`, `GAME`, `WRITING` and `CONCEPT` have friendly names. Others show as typed.
 - **Project status:** text containing `concept` changes the tech list from "Built with" to "Planned with".
 - **Project title:** capitals are turned into normal words. Text after a dash or colon followed by a space becomes a subtitle.
 - **Technologies:** separate with commas.
 - **Links:** must start with `http://` or `https://`.
 - **Image URL:** replaces the dot emblem. It must end in an image extension (`.png`, `.jpg`, `.webp`, `.gif`, `.avif`, `.svg`) or come from GitHub user content, Supabase Storage, Imgur, Unsplash or Cloudinary.
-
-### Fields the public page ignores
-
-The dashboard still has **Hero image URL** and the skill **Icon**. The current design shows neither.
 
 ### Text that lives in the code
 
@@ -217,14 +213,14 @@ The site uses these Supabase tables:
 
 Row-Level Security allows changes only to the signed-in account whose email matches `profile.admin_email`.
 
-**Using your own Supabase project:** this repository has no database setup script. Create the tables and policies above (each table also needs an `id`; `profile` uses the row with `id = 1`), then replace the project URL and publishable key in both `js/content.js` and `admin.js`. Replace the admin username and email at the top of `admin.js`, and the saved content in `content.js`.
+**Using your own Supabase project:** this repository has no database setup script. Create the tables and policies above (each table also needs an `id`; `profile` uses the row with `id = 1`), then replace the project URL, publishable key and saved content in `js/content.js`.
 
 ## Deployment
 
 The site is served by GitHub Pages at the address above.
 
 1. Make changes on a branch.
-2. If you edited CSS or JavaScript, raise the version number (`?v=50`) in `index.html`, `404.html` and the imports at the top of `js/main.js`, so browsers fetch the new files.
+2. If you edited CSS or JavaScript, raise the version number (`?v=50`) in `index.html`, `404.html` and the imports at the top of `js/main.js` and `admin.js` (and `?v=60` in `admin.html` for dashboard changes), so browsers fetch the new files.
 3. Open a pull request and merge it into `main`.
 4. Wait a few minutes, then reload the live site.
 
@@ -264,9 +260,8 @@ There are no automated tests in the repository. Check these before merging:
 
 ## Known limitations
 
-- The `profile` table is publicly readable, including `admin_email`, and `admin.js` contains the admin sign-in name and email.
+- The `profile` table is publicly readable, including the `admin_email` column.
 - The contact form has no spam protection.
-- The dashboard loads the Supabase library and its fonts from outside services.
 - The dots need JavaScript. Without it, visitors see the main text and a link to GitHub, but no projects.
 
 ## Credits

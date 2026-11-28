@@ -1,1 +1,315 @@
-const U='https://zrcfulryxnwffdlpudxo.supabase.co',K='sb_publishable_4KcOsFvIRvjgI0JMMjZRqA_8uDrjodc',ADMIN_EMAIL='dupekingsam@gmail.com',ADMIN_USERNAME='dupekingsam',sb=window.supabase?.createClient?.(U,K,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})||null,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let cache={skills:[],experiments:[],projects:[],posts:[],faq:[],messages:[]};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));function show(v){$('#loginCard').classList.toggle('hidden',v);$('#dashboard').classList.toggle('hidden',!v)}async function boot(){await loadProfile();await Promise.all(Object.keys(cache).map(load));stats()}async function loadProfile(){const {data}=await sb.from('profile').select('*').eq('id',1).maybeSingle();const p=data||{};const m={name:'pName',email:'pEmail',bio:'pBio',instagram:'pInstagram',github:'pGithub',linkedin:'pLinkedin',youtube:'pYoutube',hero_image:'pHero'};Object.entries(m).forEach(([k,id])=>{if($('#'+id))$('#'+id).value=p[k]||''})}async function load(t){let q=sb.from(t).select('*');q=t==='messages'?q.order('created_at',{ascending:false}):t==='posts'?q.order('published_at',{ascending:false}):q.order('sort_order');const {data}=await q;cache[t]=data||[];render(t)}function stats(){$('#statProjects').textContent=cache.projects.length;$('#statPosts').textContent=cache.posts.filter(x=>x.published).length;$('#statMessages').textContent=cache.messages.length;$('#statSkills').textContent=cache.skills.length}function render(t){const e=$('#'+t+'Admin');if(!e)return;const r=cache[t];if(!r.length){e.innerHTML='<div class="notice">Nothing here yet.</div>';return}if(t==='messages'){e.innerHTML=r.map(x=>'<article class="message '+(!x.read?'unread':'')+'"><strong>'+esc(x.name)+'</strong><small>'+esc(x.email)+' / '+new Date(x.created_at).toLocaleString()+'</small><p>'+esc(x.message)+'</p><button data-read="'+x.id+'">'+(x.read?'MARK UNREAD':'MARK READ')+'</button></article>').join('');e.querySelectorAll('[data-read]').forEach(b=>b.onclick=async()=>{const x=r.find(z=>z.id==b.dataset.read);await sb.from('messages').update({read:!x.read}).eq('id',x.id);load('messages')});return}e.innerHTML=r.map(x=>{const title=x.name||x.title||x.question||'Untitled',sub=x.label||x.description||x.excerpt||x.answer||x.status||'';return '<div class="admin-row"><div><b>'+esc(title)+'</b><small>'+esc(sub).slice(0,180)+'</small></div><div class="row-actions"><button data-e="'+t+'" data-i="'+x.id+'">EDIT</button><button data-d="'+t+'" data-i="'+x.id+'">DELETE</button></div></div>'}).join('');e.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(b.dataset.e,+b.dataset.i));e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>del(b.dataset.d,+b.dataset.i))}function open(t){$('#'+t+'Form')?.classList.remove('hidden')}function close(t){const f=$('#'+t+'Form');f?.classList.add('hidden');f?.reset();if(f?.querySelector('input[type=hidden]'))f.querySelector('input[type=hidden]').value=''}function fill(m){Object.entries(m).forEach(([k,v])=>{const e=$('#'+k);if(e)e.type==='checkbox'?e.checked=!!v:e.value=v??''})}function edit(t,id){const x=cache[t].find(z=>z.id===id);if(!x)return;open(t);fill(t==='skills'?{skillId:x.id,skillName:x.name,skillLabel:x.label,skillIcon:x.icon,skillOrder:x.sort_order}:t==='experiments'?{experimentId:x.id,experimentTitle:x.title,experimentDescription:x.description,experimentStatus:x.status,experimentOrder:x.sort_order}:t==='projects'?{projectId:x.id,projectTitle:x.title,projectCategory:x.category,projectDescription:x.description,projectDetails:x.details,projectTech:(x.technologies||[]).join(', '),projectStatus:x.status,projectImage:x.image_url,projectLive:x.live_url,projectGithub:x.github_url,projectOrder:x.sort_order}:t==='posts'?{postId:x.id,postTitle:x.title,postExcerpt:x.excerpt,postContent:x.content,postCover:x.cover_url,postTags:(x.tags||[]).join(', '),postPublished:x.published}:{faqId:x.id,faqQuestion:x.question,faqAnswer:x.answer,faqOrder:x.sort_order})}async function save(t,id,d){const r=id?await sb.from(t).update(d).eq('id',id):await sb.from(t).insert(d);if(r.error)return alert(r.error.message);close(t);await load(t);stats()}async function del(t,id){if(!confirm('Delete this item?'))return;const r=await sb.from(t).delete().eq('id',id);if(r.error)alert(r.error.message);else{await load(t);stats()}}$('#loginForm').onsubmit=async e=>{e.preventDefault();const username=$('#loginUsername').value.trim();const email=username.includes('@')?username.toLowerCase():username.toLowerCase()===ADMIN_USERNAME?ADMIN_EMAIL:'';if(!sb)return $('#loginStatus').textContent='Supabase unavailable';if(!email)return $('#loginStatus').textContent='Invalid admin username';$('#loginStatus').textContent='Signing in…';const r=await sb.auth.signInWithPassword({email,password:$('#loginPassword').value});if(r.error)return $('#loginStatus').textContent=r.error.message;show(true);boot()};$('#logout').onclick=async()=>{await sb.auth.signOut();show(false)};$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('active'));$$('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('[data-panel="'+b.dataset.tab+'"]').classList.add('active')});$$('[data-new]').forEach(b=>b.onclick=()=>open(b.dataset.new));$$('[data-cancel]').forEach(b=>b.onclick=()=>close(b.dataset.cancel));$('#profileForm').onsubmit=async e=>{e.preventDefault();const d={name:$('#pName').value.trim(),email:$('#pEmail').value.trim(),bio:$('#pBio').value.trim(),instagram:$('#pInstagram').value.trim(),github:$('#pGithub').value.trim(),linkedin:$('#pLinkedin').value.trim(),youtube:$('#pYoutube').value.trim(),hero_image:$('#pHero').value.trim()};const r=await sb.from('profile').update(d).eq('id',1);$('#profileStatus').textContent=r.error?r.error.message:'SAVED.'};$('#skillsForm').onsubmit=e=>{e.preventDefault();save('skills',+$('#skillId').value||null,{name:$('#skillName').value.trim(),label:$('#skillLabel').value.trim(),icon:$('#skillIcon').value.trim(),sort_order:+$('#skillOrder').value||0})};$('#experimentsForm').onsubmit=e=>{e.preventDefault();save('experiments',+$('#experimentId').value||null,{title:$('#experimentTitle').value.trim(),description:$('#experimentDescription').value.trim(),status:$('#experimentStatus').value.trim(),sort_order:+$('#experimentOrder').value||0})};$('#projectsForm').onsubmit=e=>{e.preventDefault();save('projects',+$('#projectId').value||null,{title:$('#projectTitle').value.trim(),category:$('#projectCategory').value.trim(),description:$('#projectDescription').value.trim(),details:$('#projectDetails').value.trim(),technologies:$('#projectTech').value.split(',').map(x=>x.trim()).filter(Boolean),status:$('#projectStatus').value.trim(),image_url:$('#projectImage').value.trim(),live_url:$('#projectLive').value.trim(),github_url:$('#projectGithub').value.trim(),sort_order:+$('#projectOrder').value||0})};$('#postsForm').onsubmit=e=>{e.preventDefault();const p=$('#postPublished').checked;save('posts',+$('#postId').value||null,{title:$('#postTitle').value.trim(),excerpt:$('#postExcerpt').value.trim(),content:$('#postContent').value,cover_url:$('#postCover').value.trim(),tags:$('#postTags').value.split(',').map(x=>x.trim()).filter(Boolean),published:p,published_at:p?new Date().toISOString():null,sort_order:0})};$('#faqForm').onsubmit=e=>{e.preventDefault();save('faq',+$('#faqId').value||null,{question:$('#faqQuestion').value.trim(),answer:$('#faqAnswer').value.trim(),sort_order:+$('#faqOrder').value||0})};$('#refreshMessages').onclick=()=>load('messages');show(false);
+/* Portfolio dashboard. Talks to Supabase's Auth and REST APIs directly.
+   Access is enforced by Row-Level Security in the database, not by this file.
+   The session lives in memory only: reloading the page signs you out. */
+import { SUPABASE_URL, SUPABASE_KEY } from './js/content.js?v=50';
+
+const $ = s => document.querySelector(s);
+
+/* Build elements without innerHTML, so database text can never become markup. */
+function el(tag, props = {}, ...children){
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)){
+    if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else if (k in node && k !== 'list') node[k] = v;
+    else node.setAttribute(k, v);
+  }
+  node.append(...children.flat().filter(c => c !== null && c !== undefined && c !== false));
+  return node;
+}
+
+/* ── What can be edited ─────────────────────────────────────────────── */
+const f = (key, label, extra = {}) => ({ key, label, ...extra });
+const order = f('sort_order', 'Position', { type: 'number', hint: 'Lower numbers show first.' });
+
+const SECTIONS = {
+  projects: { label: 'Projects', one: 'project', title: r => r.title, sub: r => [r.status, r.category].filter(Boolean).join(', '), fields: [
+    f('title', 'Title', { required: true }),
+    f('category', 'Category', { options: ['WEB', 'GAME', 'WRITING', 'CONCEPT'], value: 'WEB' }),
+    f('status', 'Status', { options: ['IN DEVELOPMENT', 'LIVE', 'CONCEPT'], value: 'IN DEVELOPMENT' }),
+    order,
+    f('description', 'Short description', { type: 'textarea', wide: true }),
+    f('details', 'Full details', { type: 'textarea', wide: true, rows: 6 }),
+    f('technologies', 'Technologies', { type: 'list', wide: true, hint: 'Separate with commas.' }),
+    f('live_url', 'Live link', { type: 'url' }),
+    f('github_url', 'Code link', { type: 'url' }),
+    f('image_url', 'Image link', { type: 'url', wide: true, hint: 'Optional. A picture here replaces the dot emblem.' })
+  ]},
+  skills: { label: 'Skills', one: 'skill', title: r => r.name, sub: r => r.label, fields: [
+    f('name', 'Name', { required: true }),
+    f('label', 'Group', { options: ['Using', 'Learning', 'Exploring'], value: 'Learning' }),
+    order
+  ]},
+  experiments: { label: 'Now', one: 'item', title: r => r.title, sub: r => [r.status, r.description].filter(Boolean).join(': '), fields: [
+    f('title', 'Title', { required: true }),
+    f('status', 'Status', { options: ['EXPLORING', 'BUILDING', 'CLASSIFIED'], value: 'EXPLORING' }),
+    f('description', 'Description', { type: 'textarea', wide: true }),
+    order
+  ]},
+  posts: { label: 'Notes', one: 'note', title: r => r.title, sub: r => r.excerpt, badge: r => r.published ? 'Published' : 'Draft', query: 'order=created_at.desc', fields: [
+    f('title', 'Title', { required: true, wide: true }),
+    f('excerpt', 'Summary', { wide: true }),
+    f('content', 'Text', { type: 'textarea', wide: true, rows: 12 }),
+    f('tags', 'Tags', { type: 'list', hint: 'Separate with commas.' }),
+    f('cover_url', 'Cover image link', { type: 'url' }),
+    f('published', 'Published on the site', { type: 'checkbox', wide: true })
+  ]},
+  faq: { label: 'Questions', one: 'question', title: r => r.question, sub: r => r.answer, fields: [
+    f('question', 'Question', { required: true, wide: true }),
+    f('answer', 'Answer', { type: 'textarea', required: true, wide: true }),
+    order
+  ]}
+};
+
+const PROFILE = [
+  f('name', 'Name'), f('email', 'Public email', { type: 'email' }),
+  f('bio', 'About me', { type: 'textarea', wide: true, rows: 10, hint: 'Each new line starts a paragraph. The first two show before "Read the rest".' }),
+  f('github', 'GitHub link', { type: 'url' }), f('instagram', 'Instagram link', { type: 'url' }),
+  f('linkedin', 'LinkedIn link', { type: 'url' }), f('youtube', 'YouTube link', { type: 'url' })
+];
+
+const TABS = { overview: 'Overview', profile: 'Profile', ...Object.fromEntries(Object.entries(SECTIONS).map(([k, s]) => [k, s.label])), messages: 'Inbox' };
+
+/* ── Server ─────────────────────────────────────────────────────────── */
+let session = null, data = {}, tab = 'overview';
+
+async function auth(path, body, token){
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+    body: JSON.stringify(body || {})
+  });
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(json.error_description || json.msg || json.message || `Sign-in failed (${r.status}).`);
+  return json;
+}
+
+const keep = s => { session = { access: s.access_token, refresh: s.refresh_token, expires: Date.now() + (s.expires_in - 60) * 1000 }; };
+
+let renewing = null;
+async function token(){
+  if (!session) throw new Error('Sign in again.');
+  if (Date.now() > session.expires){
+    renewing ||= auth('token?grant_type=refresh_token', { refresh_token: session.refresh })
+      .then(keep, () => { signOut('Your session ended. Sign in again.'); throw new Error('Sign in again.'); })
+      .finally(() => { renewing = null; });
+    await renewing;
+  }
+  return session.access;
+}
+
+async function api(path, { method = 'GET', body } = {}){
+  const access = await token();
+  let r;
+  try {
+    r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      method,
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${access}`, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: body && JSON.stringify(body)
+    });
+  } catch { throw new Error("Can't reach the database. Check your connection and try again."); }
+  const json = await r.json().catch(() => null);
+  if (r.status === 401){ signOut('Your session ended. Sign in again.'); throw new Error('Sign in again.'); }
+  if (!r.ok) throw new Error(json?.message || `The database refused the request (${r.status}).`);
+  /* Row-Level Security rejects some writes silently: no error, no rows. */
+  if (method !== 'GET' && !json?.length) throw new Error('Nothing changed. This account may not have permission.');
+  return json;
+}
+
+const PATHS = {
+  profile: 'profile?select=name,email,bio,github,instagram,linkedin,youtube&id=eq.1',
+  messages: 'messages?select=*&order=created_at.desc',
+  ...Object.fromEntries(Object.entries(SECTIONS).map(([k, s]) => [k, `${k}?select=*&${s.query || 'order=sort_order'}`]))
+};
+const load = async name => { data[name] = await api(PATHS[name]); };
+
+/* ── Interface helpers ──────────────────────────────────────────────── */
+let toastTimer;
+function toast(text, bad = false){
+  const t = $('#toast'); t.textContent = text; t.className = bad ? 'show bad' : 'show';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, bad ? 6000 : 2500);
+}
+
+function field(spec, value){
+  const id = 'f-' + spec.key;
+  let input;
+  if (spec.type === 'textarea') input = el('textarea', { rows: spec.rows || 3, value: value ?? '' });
+  else if (spec.type === 'checkbox') input = el('input', { type: 'checkbox', checked: !!value });
+  else {
+    input = el('input', { type: spec.type === 'list' ? 'text' : spec.type || 'text', value: Array.isArray(value) ? value.join(', ') : value ?? spec.value ?? '' });
+    if (spec.options) input.setAttribute('list', id + '-options');
+  }
+  Object.assign(input, { id, name: spec.key, required: !!spec.required });
+  const classes = ['field', spec.wide && 'wide', spec.type === 'checkbox' && 'check'].filter(Boolean).join(' ');
+  return el('div', { className: classes },
+    el('label', { htmlFor: id }, spec.label), input,
+    spec.options && el('datalist', { id: id + '-options' }, spec.options.map(o => el('option', { value: o }))),
+    (spec.hint || spec.options) && el('small', {}, spec.hint || 'Clear the box to see suggestions, or type your own.'));
+}
+
+function values(form, specs){
+  return Object.fromEntries(specs.map(s => {
+    const input = form.elements[s.key];
+    if (s.type === 'checkbox') return [s.key, input.checked];
+    if (s.type === 'number') return [s.key, Math.trunc(+input.value || 0)];
+    if (s.type === 'list') return [s.key, input.value.split(',').map(x => x.trim()).filter(Boolean)];
+    return [s.key, s.type === 'textarea' ? input.value.replace(/\s+$/, '') : input.value.trim()];
+  }));
+}
+
+/* Run a button's job once, with the button disabled meanwhile. */
+async function busy(button, job, onError = m => toast(m, true)){
+  button.disabled = true;
+  try { await job(); } catch (e){ onError(e.message); } finally { button.disabled = false; }
+}
+
+/* ── Views ──────────────────────────────────────────────────────────── */
+const heading = (text, action) => el('div', { className: 'heading' }, el('h1', {}, text), action);
+const empty = text => el('p', { className: 'empty' }, text);
+const unread = () => (data.messages || []).filter(m => !m.read).length;
+
+const VIEWS = {
+  overview(){
+    const count = k => data[k]?.length ?? 0;
+    const cards = [
+      ['messages', unread(), 'unread messages'],
+      ['projects', count('projects'), 'projects'],
+      ['posts', (data.posts || []).filter(p => p.published).length, 'published notes'],
+      ['skills', count('skills'), 'skills'],
+      ['experiments', count('experiments'), 'current items'],
+      ['faq', count('faq'), 'questions']
+    ];
+    return [heading('Overview'), el('div', { className: 'cards' }, cards.map(([to, n, what]) =>
+      el('button', { type: 'button', onclick: () => go(to) }, el('b', {}, String(n)), el('span', {}, what))))];
+  },
+
+  profile(){
+    const row = data.profile?.[0];
+    if (!row) return [heading('Profile'), empty('No profile row was found in the database.')];
+    const save = el('button', { className: 'button primary' }, 'Save profile');
+    const form = el('form', { className: 'panel fields' }, PROFILE.map(s => field(s, row[s.key])), el('div', { className: 'wide' }, save));
+    form.addEventListener('input', () => { dirty = true; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      busy(save, async () => {
+        data.profile = await api('profile?id=eq.1', { method: 'PATCH', body: values(form, PROFILE) });
+        dirty = false; toast('Profile saved');
+      });
+    });
+    return [heading('Profile'), form];
+  },
+
+  messages(){
+    const rows = data.messages || [];
+    const refresh = el('button', { type: 'button', className: 'button' }, 'Refresh');
+    refresh.onclick = () => busy(refresh, async () => { await load('messages'); show(); toast('Inbox updated'); });
+    return [heading('Inbox', refresh), rows.length ? el('ul', { className: 'rows' }, rows.map(m => {
+      const mark = el('button', { type: 'button', className: 'button' }, m.read ? 'Mark unread' : 'Mark read');
+      mark.onclick = () => busy(mark, async () => { await api(`messages?id=eq.${m.id}`, { method: 'PATCH', body: { read: !m.read } }); await load('messages'); show(); });
+      const mail = `mailto:${encodeURIComponent(m.email).replace('%40', '@')}?subject=${encodeURIComponent('Re: your message')}`;
+      return el('li', { className: m.read ? 'message' : 'message unread' },
+        el('div', { className: 'info' },
+          el('h2', {}, m.name, !m.read && el('span', { className: 'badge' }, 'New')),
+          el('small', {}, `${m.email}, ${new Date(m.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}`),
+          el('p', {}, m.message)),
+        el('div', { className: 'actions' }, el('a', { className: 'button', href: mail }, 'Reply'), mark, remove('messages', m, `the message from ${m.name}`)));
+    })) : empty('No messages yet. Messages from your contact form appear here.')];
+  }
+};
+
+function list(name){
+  const s = SECTIONS[name], rows = data[name] || [];
+  const add = el('button', { type: 'button', className: 'button primary', onclick: () => edit(name) }, `Add ${s.one}`);
+  return [heading(s.label, add), rows.length ? el('ul', { className: 'rows' }, rows.map(r => el('li', {},
+    el('div', { className: 'info' }, el('h2', {}, s.title(r) || 'Untitled', s.badge && el('span', { className: 'badge' }, s.badge(r))), el('p', { className: 'clip' }, s.sub(r) || '')),
+    el('div', { className: 'actions' },
+      el('button', { type: 'button', className: 'button', onclick: () => edit(name, r) }, 'Edit'),
+      remove(name, r, `"${s.title(r)}"`))))) : empty(`Nothing here yet. Use "Add ${s.one}" to create the first.`)];
+}
+
+function remove(table, row, what){
+  const b = el('button', { type: 'button', className: 'button danger' }, 'Delete');
+  b.onclick = () => {
+    if (!confirm(`Delete ${what}? This can't be undone.`)) return;
+    busy(b, async () => { await api(`${table}?id=eq.${row.id}`, { method: 'DELETE' }); await load(table); show(); toast('Deleted'); });
+  };
+  return b;
+}
+
+/* ── Editor dialog ──────────────────────────────────────────────────── */
+let editing = null, dirty = false;
+const mayLeave = () => !dirty || confirm('Discard your unsaved changes?');
+
+function edit(name, row){
+  const s = SECTIONS[name];
+  const next = Math.max(0, ...(data[name] || []).map(r => r.sort_order || 0)) + 1;
+  editing = { name, row }; dirty = false;
+  $('#editorTitle').textContent = `${row ? 'Edit' : 'Add'} ${s.one}`;
+  $('#editorStatus').textContent = '';
+  $('#editorFields').replaceChildren(...s.fields.map(spec => field(spec, row ? row[spec.key] : spec.key === 'sort_order' ? next : undefined)));
+  $('#editor').showModal();
+}
+
+function closeEditor(){ if (mayLeave()){ dirty = false; $('#editor').close(); } }
+
+$('#editorCancel').onclick = closeEditor;
+$('#editor').addEventListener('cancel', e => { e.preventDefault(); closeEditor(); });
+$('#editorForm').addEventListener('input', () => { dirty = true; });
+$('#editorForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const { name, row } = editing, form = e.target;
+  busy(e.submitter || form.querySelector('.primary'), async () => {
+    const body = values(form, SECTIONS[name].fields);
+    /* keep the original publication date when a published note is edited */
+    if (name === 'posts') body.published_at = body.published ? row?.published_at || new Date().toISOString() : null;
+    await api(row ? `${name}?id=eq.${row.id}` : name, { method: row ? 'PATCH' : 'POST', body });
+    dirty = false; $('#editor').close();
+    await load(name); show(); toast('Saved');
+  }, message => { $('#editorStatus').textContent = message; });
+});
+
+/* ── Navigation and sign-in ─────────────────────────────────────────── */
+function show(){
+  $('#tabs').replaceChildren(...Object.entries(TABS).map(([key, label]) => el('button', {
+    type: 'button', onclick: () => go(key), 'aria-current': key === tab ? 'page' : 'false'
+  }, label, key === 'messages' && unread() > 0 && el('span', { className: 'badge' }, String(unread())))));
+  $('#view').replaceChildren(...(VIEWS[tab] ? VIEWS[tab]() : list(tab)));
+  $('#tabs [aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function go(next){
+  if (next !== tab && !mayLeave()) return;
+  dirty = false; tab = next; show(); scrollTo(0, 0);
+}
+
+function signOut(message = ''){
+  session = null; data = {}; dirty = false; tab = 'overview';
+  if ($('#editor').open) $('#editor').close();
+  $('#view').replaceChildren(); $('#editorFields').replaceChildren();
+  $('#app').hidden = true; $('#login').hidden = false;
+  $('#loginStatus').textContent = message;
+}
+
+$('#logout').onclick = () => {
+  if (!mayLeave()) return;
+  const access = session?.access;
+  signOut();
+  if (access) auth('logout?scope=local', {}, access).catch(() => {});
+};
+
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target, button = form.querySelector('button');
+  $('#loginStatus').textContent = ''; button.textContent = 'Signing in…';
+  busy(button, async () => {
+    keep(await auth('token?grant_type=password', { email: form.elements.email.value.trim(), password: form.elements.password.value }));
+    const names = Object.keys(PATHS);
+    const results = await Promise.allSettled(names.map(load));
+    if (!session) return;
+    form.reset(); $('#login').hidden = true; $('#app').hidden = false; show();
+    const failed = names.filter((_, i) => results[i].status === 'rejected').map(n => TABS[n]);
+    if (failed.length) toast(`Couldn't load: ${failed.join(', ')}. Sign out and try again.`, true);
+  }, message => { $('#loginStatus').textContent = message === 'Failed to fetch' ? "Can't reach the sign-in service. Check your connection." : message; })
+    .finally(() => { button.textContent = 'Sign in'; });
+});
+
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
