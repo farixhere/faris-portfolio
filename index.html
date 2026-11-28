@@ -1,381 +1,119 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E4EDF8">
-<meta name="author" content="Faris">
+<title>Faris: sociology student building with AI</title>
+<meta name="description" content="Salmanul Faris is a BA Sociology student building web projects with AI tools: Festora, Mewwo, ECHO and more.">
+<meta name="author" content="Salmanul Faris">
+<meta name="theme-color" content="#2b2fd6">
+<link rel="canonical" href="https://farixhere.github.io/faris-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faris: sociology student building with AI">
+<meta property="og:description" content="Projects, experiments and notes from a student who studies people and builds things for them to try.">
+<meta property="og:url" content="https://farixhere.github.io/faris-portfolio/">
+<meta property="og:image" content="https://farixhere.github.io/faris-portfolio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://farixhere.github.io/faris-portfolio/">
-<title>FARIS OS — Meet NOVA and the mind behind the system</title>
-<meta name="description" content="FARIS OS is the personal portfolio of Faris, a BA Sociology student exploring AI and web projects. Meet NOVA, the AI companion who guides you through the work.">
-<meta property="og:title" content="FARIS OS — Meet NOVA, your digital guide">
-<meta property="og:description" content="A personal digital operating system for the projects, ideas and experiments of Faris.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://farixhere.github.io/faris-portfolio/">
-<meta property="og:image" content="https://farixhere.github.io/faris-portfolio/assets/icon-512.png">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Faris",
-  "url": "https://farixhere.github.io/faris-portfolio/",
-  "description": "A BA Sociology student exploring AI and building web projects with AI tools.",
-  "sameAs": [
-    "https://github.com/farixhere",
-    "https://www.instagram.com/farixhere/"
-  ]
-}
-</script>
-<script>
-/* Runs before first paint: theme (light by default) + JS flag. */
-(function(){
-  var d=document.documentElement,t='light';
-  try{var s=localStorage.getItem('faris-theme-v2');if(s==='dark'||s==='light')t=s;var a=localStorage.getItem('faris-accent');if(a)d.setAttribute('data-accent',a)}catch(e){}
-  d.setAttribute('data-theme',t);
-  d.classList.add('js');
-  var m=document.querySelector('meta[name=theme-color]');
-  if(m)m.setAttribute('content',t==='dark'?'#050B18':'#E4EDF8');
-})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=41">
-<link rel="stylesheet" href="css/glass.css?v=41">
-<link rel="stylesheet" href="css/arcade.css?v=41">
-<link rel="stylesheet" href="css/xiraf.css?v=41">
-<link rel="stylesheet" href="css/nova.css?v=1">
-<link rel="preload" as="image" href="assets/nova-sm.webp" type="image/webp" media="(max-width:720px)">
-<link rel="preload" as="image" href="assets/nova.webp" type="image/webp" media="(min-width:721px)">
+<link rel="preload" href="assets/fonts/display-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css?v=50">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Salmanul Faris","alternateName":"Faris","url":"https://farixhere.github.io/faris-portfolio/","description":"A BA Sociology student exploring AI and building web projects with AI tools.","sameAs":["https://github.com/farixhere","https://www.instagram.com/farixhere/"]}</script>
+<noscript><style>.stage{display:none}.hero{min-height:0}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#work">Skip to the projects</a>
+<canvas id="crowd" aria-hidden="true"></canvas>
+<i id="probe" aria-hidden="true"></i>
 
-<!-- SVG icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sound-on" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6M18.7 6.7a7.5 7.5 0 0 1 0 10.6"/></g></symbol>
-    <symbol id="i-sound-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.8L13 18.5v-13L7.8 9.5z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></g></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-term" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12.5 18H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-game" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/></g><circle cx="15.5" cy="12" r="1.1" fill="currentColor"/><circle cx="18" cy="14" r="1.1" fill="currentColor"/></symbol>
-    <symbol id="i-os" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12.5" rx="3"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m9.5 8.5 5 5M14.5 8.5l-5 5"/></g></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.1 6L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2z" fill="currentColor"/></symbol>
-    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 .9-4-2-5-2m10 4v-3.9c0-1 .1-1.4-.5-2 2.1-.2 4.3-1 4.3-4.6 0-1-.4-1.9-1-2.6.1-.2.5-1.3-.1-2.6 0 0-.8-.3-2.7 1a9.3 9.3 0 0 0-5 0c-1.9-1.3-2.700-1-2.700-1-.6 1.300-.2 2.400-.1 2.600-.6.700-1 1.600-1 2.600 0 3.600 2.200 4.400 4.300 4.600-.4.400-.6 1-.6 2v3.900" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5.500h18v13H3z"/><path d="m3 6.500 9 7 9-7"/></g></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></g></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m12 4 8.5 4.5L12 13 3.5 8.500z"/><path d="m3.500 12.500 8.500 4.500 8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></g></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9.500 3v3M14.500 3v3M9.500 18v3M14.500 18v3M3 9.500h3M3 14.500h3M18 9.500h3M18 14.500h3"/></g></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 3L8 18.500zM14 6.500l3.500 3.500" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.500"/><path d="M9.600 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1.100.9-1.100 1.700M12 16.800v.01"/></g></symbol>
-    <symbol id="i-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.500V17M8 7.500v.01M12 17v-6.500M12 13c0-1.700 1-2.500 2.200-2.500S16.500 11.200 16.500 13v4"/></g></symbol>
-  </defs>
-</svg>
-
-<!-- Aurora: light that lives behind the glass (transform-only animation; paused off-screen / in XIRAF) -->
-<div class="aurora" aria-hidden="true"><i class="au au1"></i><i class="au au2"></i><i class="au au3"></i><i class="au au4"></i><span class="grain"></span></div>
-<p id="srLive" class="sr-only" role="status" aria-live="polite"></p>
-
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-
-<!-- ───────── Top bar: brand + quick tools ───────── -->
-<header class="topbar" id="topbar">
-  <div class="brandwrap">
-    <a class="brand pill" href="#top" data-sound aria-label="FARIS OS — back to top"><span class="brand-gem" aria-hidden="true"></span>FARIS<b>OS</b></a>
-    <p class="sys pill" role="status"><span class="pulse" aria-hidden="true"></span><span class="sys-txt">System online</span><time id="sysClock" class="sys-clock" aria-hidden="true"></time></p>
-  </div>
-  <div class="tools pill" role="toolbar" aria-label="Quick tools">
-    <button id="xirafOpen" class="tool tool-os" type="button" aria-label="Boot XIRAF OS" title="Boot XIRAF OS"><svg><use href="#i-os"/></svg></button>
-    <button id="arcadeOpen" class="tool" type="button" aria-label="Open the arcade" aria-haspopup="dialog" title="Arcade"><svg><use href="#i-game"/></svg></button>
-    <button id="soundToggle" class="tool" type="button" aria-label="Sound effects" aria-pressed="false" title="Sound effects (off)"><svg class="ico-off"><use href="#i-sound-off"/></svg><svg class="ico-on"><use href="#i-sound-on"/></svg></button>
-    <button id="themeToggle" class="tool" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg class="ico-sun"><use href="#i-sun"/></svg><svg class="ico-moon"><use href="#i-moon"/></svg></button>
-  </div>
+<header>
+  <a class="brand" href="#top">Faris</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<!-- ───────── Floating dock ───────── -->
-<nav class="dock pill" id="dock" aria-label="Primary">
-  <div class="dock-links" id="navlinks">
-    <a href="#top" data-sec="top"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
-    <a href="#experience" data-sec="experience"><svg aria-hidden="true"><use href="#i-user"/></svg><span>About</span></a>
-    <a href="#work" data-sec="work"><svg aria-hidden="true"><use href="#i-layers"/></svg><span>Projects</span></a>
-    <a href="#skills" data-sec="skills"><svg aria-hidden="true"><use href="#i-chip"/></svg><span>Skills</span></a>
-    <a href="#thoughts" data-sec="thoughts"><svg aria-hidden="true"><use href="#i-pen"/></svg><span>Journal</span></a>
-    <a href="#faq" data-sec="faq"><svg aria-hidden="true"><use href="#i-help"/></svg><span>FAQ</span></a>
-    <a href="#contact" data-sec="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a>
-  </div>
-  <i class="dock-sep" aria-hidden="true"></i>
-  <button id="terminalOpen" class="dock-term" type="button" aria-label="Open console" aria-haspopup="dialog" title="Console ( / )"><svg aria-hidden="true"><use href="#i-term"/></svg><span>Console</span></button>
-</nav>
-
-<main id="main">
-<!-- ───────── Hero: FARIS OS + NOVA ───────── -->
-<section class="hero hero-os" id="top" aria-labelledby="heroTitle">
-  <div class="os-stage" aria-hidden="true">
-    <svg class="os-rings" viewBox="0 0 600 600" focusable="false"><g fill="none" stroke="currentColor"><circle cx="300" cy="300" r="286" stroke-width="1" stroke-dasharray="2 9"/><circle cx="300" cy="300" r="236" stroke-width="1.2" stroke-dasharray="90 26 6 26"/><circle cx="300" cy="300" r="184" stroke-width="1" stroke-opacity=".7"/></g></svg>
-    <i class="os-floor"></i>
-  </div>
-
-  <div class="hero-copy">
-    <h1 id="heroTitle" class="mega rise" style="--d:0" tabindex="-1"><span class="ln">FARIS <em>OS</em></span></h1>
-    <p class="intro rise" style="--d:1">A personal operating system for the projects, ideas and experiments of Faris — guided by NOVA, the AI companion who lives inside it.</p>
-
-    <div class="nova-say glass rise" style="--d:2" id="novaSay" role="region" aria-label="Introduction from NOVA">
-      <div class="nova-say-head">
-        <span class="nova-av" aria-hidden="true"><img src="assets/nova-head.webp" alt="" width="150" height="165" decoding="async"></span>
-        <span class="nova-id"><b>NOVA</b><small><span class="pulse" aria-hidden="true"></span>Light-core AI companion</small></span>
-        <span class="nova-say-tools">
-          <button id="novaVoice" class="nova-mini" type="button" aria-pressed="false" aria-label="Turn on NOVA’s voice" title="Voice narration (off)"><svg class="ico-off" aria-hidden="true"><use href="#i-sound-off"/></svg><svg class="ico-on" aria-hidden="true"><use href="#i-sound-on"/></svg></button>
-          <button id="novaSkip" class="nova-mini nova-skip" type="button">Skip intro</button>
-        </span>
+<main id="top">
+  <section class="hero" data-tone="home">
+    <div class="stage" data-shape="word:Faris." aria-hidden="true"></div>
+    <div class="intro">
+      <h1><span class="sr">Salmanul Faris. </span>I study people, and I build things for them with AI.</h1>
+      <div>
+        <p>Second-year BA Sociology student, still a beginner at code, and learning by making real projects.</p>
+        <div class="actions">
+          <a class="button" href="#work">See the projects</a>
+          <a class="button quiet" href="#contact">Say hello</a>
+        </div>
       </div>
-      <div class="nova-text" id="novaText" aria-hidden="true"></div>
-      <p class="sr-only" id="novaFull"></p>
     </div>
+  </section>
 
-    <div class="cta rise" style="--d:3">
-      <a class="btn btn-primary" href="#work" data-sound>Explore portfolio <svg><use href="#i-down"/></svg></a>
-      <a class="btn btn-glass" href="#experience" data-sound>Meet Faris</a>
-      <button class="btn btn-glass" type="button" id="novaHeroAsk" data-sound><svg><use href="#i-spark"/></svg>Ask NOVA</button>
+  <section id="work" aria-labelledby="workTitle">
+    <div class="work-head" data-tone="home">
+      <h2 id="workTitle">What I’m building</h2>
+      <p>Some are in development and some are still ideas. Each one says which.</p>
+      <ul id="index"></ul>
     </div>
-    <ul class="socials rise" style="--d:4" aria-label="Find Faris elsewhere">
-      <li><a id="heroInstagram" href="https://www.instagram.com/farixhere/" target="_blank" rel="noopener noreferrer" data-sound><svg><use href="#i-ig"/></svg>Instagram</a></li>
-      <li><a id="heroGithub" href="https://github.com/dupekingsam-code" target="_blank" rel="noopener noreferrer" data-sound><svg><use href="#i-gh"/></svg>GitHub</a></li>
-      <li id="heroLinkedinItem" hidden><a id="heroLinkedin" href="#" target="_blank" rel="noopener noreferrer" data-sound><svg><use href="#i-in"/></svg>LinkedIn</a></li>
-      <li><a id="heroEmail" href="mailto:farisdomain@gmail.com" data-sound><svg><use href="#i-mail"/></svg>Email</a></li>
-    </ul>
-    <span id="heroPhoto" hidden><img id="heroPhotoImg" alt="" width="1" height="1"></span>
-  </div>
+    <div id="projects"><noscript><p class="work-head">Turn on JavaScript to see the projects, or visit <a href="https://github.com/farixhere">github.com/farixhere</a>.</p></noscript></div>
+  </section>
 
-  <figure class="nova-fig" id="novaFig">
-    <div class="nova-rig" id="novaRig">
-      <img class="nova-img" src="assets/nova.webp" srcset="assets/nova-sm.webp 230w, assets/nova.webp 460w" sizes="(max-width:720px) 46vw, 36vw" width="460" height="1144" fetchpriority="high" decoding="async"
-        alt="NOVA, the light-core AI companion: a pearl-white and silver robot with glowing cyan optical sensors and a chest emblem, extending one open hand in welcome.">
-      <i class="nova-eye e1" aria-hidden="true"></i><i class="nova-eye e2" aria-hidden="true"></i>
+  <section id="about" class="about" data-tone="about" aria-labelledby="aboutTitle">
+    <div class="who">
+      <div>
+        <h2 id="aboutTitle">About me</h2>
+        <p class="facts">BA Sociology, second year, Pondicherry University. Based in India.</p>
+      </div>
+      <div class="bio">
+        <div id="bio"></div>
+        <details id="bioMore"><summary>Read the rest</summary><div id="bioRest"></div></details>
+        <p class="honest">I’m a beginner at coding. I build with AI tools as collaborators and learn from what we make.</p>
+      </div>
     </div>
-    <figcaption class="sr-only">NOVA, the AI guide of FARIS OS.</figcaption>
-  </figure>
-</section>
-
-<!-- ───────── System console (moved from the old hero; behaviour unchanged) ───────── -->
-<section class="section console-sec" id="console" aria-labelledby="consoleTitle">
-  <header class="sec-head reveal"><span class="num" aria-hidden="true">&gt;_</span><span class="ttl" id="consoleTitle">System console</span></header>
-  <!-- the console, right on the page -->
-  <div class="hero-term reveal">
-    <div class="winchrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>faris — live console</b><span class="winhint">type or tap</span></div>
-    <div class="hero-term-body" id="heroConsole"></div>
-    <div class="chips" id="heroChips" role="group" aria-label="Suggested commands">
-      <button type="button" data-run="help">help</button>
-      <button type="button" data-run="neofetch">neofetch</button>
-      <button type="button" data-run="projects">projects</button>
-      <button type="button" data-run="accent rose">accent rose</button>
-      <button type="button" data-run="game snake">game snake</button>
-      <button type="button" data-run="boot xiraf">boot xiraf</button>
+    <div class="block" id="nowBlock">
+      <h2>On my mind now</h2>
+      <ul id="now"></ul>
     </div>
-  </div>
-</section>
-
-<div class="ribbon" aria-hidden="true"><div class="ribbon-track"><span>Explore</span><i>✦</i><span>Build</span><i>✦</i><span>Ship</span><i>✦</i><span>Repeat</span><i>✦</i><span>Explore</span><i>✦</i><span>Build</span><i>✦</i><span>Ship</span><i>✦</i><span>Repeat</span><i>✦</i></div></div>
-
-<!-- ───────── About / Experience (bento) ───────── -->
-<section class="section" id="experience" aria-labelledby="expTitle">
-  <header class="sec-head reveal"><span class="num">01</span><span class="ttl">The way I work</span></header>
-  <div class="bento">
-    <article class="tile glass t-intro reveal" data-gp data-gp-key="intro" data-gp-label="Introduction" id="about">
-      <h2 id="expTitle">I don’t have everything figured <em>out.</em></h2>
-      <p class="lead">That’s kind of the point. I’m learning by making things, breaking things, fixing them and trying again.</p>
-      <p class="about-bio" id="aboutBio">A student exploring AI, technology, and whatever interesting thing comes next.</p>
-    </article>
-    <article class="tile glass t-p reveal" data-gp data-gp-key="principle-explore" data-gp-label="Explore"><b>01</b><h3>Explore</h3><p>Follow the questions that won’t leave me alone.</p></article>
-    <article class="tile glass t-p reveal" data-gp data-gp-key="principle-build" data-gp-label="Build"><b>02</b><h3>Build</h3><p>Turn ideas into something you can actually use.</p></article>
-    <article class="tile glass t-p reveal" data-gp data-gp-key="principle-ship" data-gp-label="Ship"><b>03</b><h3>Ship</h3><p>Stop polishing forever. Put the thing out there.</p></article>
-    <article class="tile glass t-clock reveal" data-gp data-gp-key="clock" data-gp-label="Local time">
-      <p class="kicker">Local time · India</p>
-      <p class="clock" id="clock" aria-live="off">--:--</p>
-      <p class="clock-sub" id="clockSub">Asia/Kolkata</p>
-    </article>
-    <article class="tile glass t-facts reveal" data-gp data-gp-key="facts" data-gp-label="Quick facts">
-      <dl class="facts"><div><dt>Location</dt><dd>India</dd></div><div><dt>Status</dt><dd>Student</dd></div><div><dt>Studying</dt><dd>BA Sociology</dd></div></dl>
-    </article>
-    <div class="tile-wide t-now" id="now">
-      <div class="now-head reveal"><h3>Right now<span>.</span></h3><p class="live"><i aria-hidden="true"></i>Updated live</p></div>
-      <ol class="now-list" id="experimentsList"><li class="skeleton">Loading what I’m up to…</li></ol>
+    <div class="block" id="toolsBlock">
+      <h2>My toolbox</h2>
+      <dl id="tools"></dl>
     </div>
-  </div>
-</section>
-
-<!-- ───────── Projects ───────── -->
-<section class="section" id="work" aria-labelledby="workTitle">
-  <header class="sec-head reveal"><span class="num">02</span><span class="ttl">Selected work</span></header>
-  <div class="headline reveal">
-    <h2 id="workTitle">Things worth <em>building.</em></h2>
-    <div class="filters" id="projectFilters" role="group" aria-label="Filter projects by category"><button type="button" class="active" data-f="all" aria-pressed="true">All</button></div>
-  </div>
-  <p class="sr-only" id="projectCount" aria-live="polite"></p>
-  <div class="project-grid" id="projectGrid"><div class="skeleton">Loading projects…</div></div>
-</section>
-
-<!-- ───────── Skills ───────── -->
-<section class="section" id="skills" aria-labelledby="skillsTitle">
-  <header class="sec-head reveal"><span class="num">03</span><span class="ttl">Current toolbox</span></header>
-  <div class="skills-layout">
-    <div class="skills-intro reveal">
-      <h2 id="skillsTitle">Tools I’m <em>learning.</em></h2>
-      <p class="honest"><b>Honest note —</b> I’m a beginner coder. I build with AI tools as a collaborator and learn from everything they help me make.</p>
-      <p class="live"><i aria-hidden="true"></i>Live from the dashboard</p>
+    <div class="block" id="notes" hidden>
+      <h2>Notes</h2>
+      <div class="rows" id="posts"></div>
     </div>
-    <div class="skill-groups" id="skillsGrid"><div class="skeleton">Loading toolbox…</div></div>
-  </div>
-</section>
-
-<!-- ───────── Blog ───────── -->
-<section class="section" id="thoughts" aria-labelledby="blogTitle">
-  <header class="sec-head reveal"><span class="num">04</span><span class="ttl">Notes from the process</span></header>
-  <div class="headline reveal"><h2 id="blogTitle">Thinking <em>out loud.</em></h2></div>
-  <div class="post-grid" id="postGrid">
-    <div class="blank-page reveal"><span>No notes yet</span><p>Nothing published yet. When the first note goes live, it will land right here.</p></div>
-  </div>
-</section>
-
-<!-- ───────── Education ───────── -->
-<section class="section" id="education" aria-labelledby="eduTitle">
-  <header class="sec-head reveal"><span class="num">05</span><span class="ttl">Where I’m learning</span></header>
-  <div class="edu glass reveal" data-gp data-gp-key="education" data-gp-label="Education">
-    <div class="edu-main">
-      <p class="kicker">Currently</p>
-      <h2 id="eduTitle">BA <em>Sociology.</em></h2>
-      <p>Studying people and society, alongside my curiosity about AI and building things.</p>
+    <div class="block" id="faqBlock">
+      <h2>Questions people ask</h2>
+      <div class="rows" id="faq"></div>
     </div>
-    <dl class="edu-facts">
-      <div><dt>Degree</dt><dd>BA Sociology</dd></div>
-      <div><dt>Year</dt><dd>Second year</dd></div>
-      <div><dt>University</dt><dd>Pondicherry University</dd></div>
-      <div><dt>Outside class</dt><dd>AI · web · learning by building</dd></div>
-    </dl>
-  </div>
-</section>
+  </section>
 
-<!-- ───────── FAQ (a conversation, not an accordion) ───────── -->
-<section class="section" id="faq" aria-labelledby="faqTitle">
-  <header class="sec-head reveal"><span class="num">06</span><span class="ttl">Quick answers</span></header>
-  <div class="headline reveal"><h2 id="faqTitle">A few things you might <em>wonder.</em></h2></div>
-  <div class="faq-stage reveal">
-    <div class="faq-rail glass" id="faqList" role="tablist" aria-orientation="vertical" aria-label="Questions"><div class="skeleton">Loading…</div></div>
-    <article class="faq-view glass" id="faqView" data-gp data-gp-key="faq-view" data-gp-label="Answer">
-      <div class="faq-top"><span class="faq-badge" id="faqBadge">Q·01</span><span class="faq-by">Faris replies</span></div>
-      <h3 id="faqQ">Pick a question</h3>
-      <div class="faq-a" id="faqA" role="tabpanel" aria-live="polite"><p>Choose a question on the left and the answer will appear here.</p></div>
-      <div class="faq-nav"><button type="button" id="faqPrev" aria-label="Previous question">← Prev</button><button type="button" id="faqNext" aria-label="Next question">Next →</button></div>
-    </article>
-  </div>
-</section>
-
-<!-- ───────── Contact ───────── -->
-<section class="section section-contact" id="contact" aria-labelledby="contactTitle">
-  <div class="contact glass-xl reveal" data-gp data-gp-key="contact" data-gp-label="Contact" data-gp-surface="off">
-    <div class="contact-copy">
-      <p class="kicker">Let’s build something</p>
-      <h2 id="contactTitle">Got an idea? <em>Talk to me.</em></h2>
-      <p>A project, a collaboration, a question, or just a strange idea that deserves a conversation.</p>
-      <ul class="contact-links">
-        <li><a id="connectEmail" href="mailto:farisdomain@gmail.com" data-sound>farisdomain@gmail.com <svg><use href="#i-arrow"/></svg></a></li>
-        <li><a id="connectInstagram" href="https://www.instagram.com/farixhere/" target="_blank" rel="noopener noreferrer" data-sound>Instagram <svg><use href="#i-arrow"/></svg></a></li>
-        <li><a id="connectGithub" href="https://github.com/dupekingsam-code" target="_blank" rel="noopener noreferrer" data-sound>GitHub <svg><use href="#i-arrow"/></svg></a></li>
-      </ul>
+  <section id="contact" class="contact" data-tone="home" aria-labelledby="contactTitle">
+    <div class="stage" data-shape="word:Hi." aria-hidden="true"></div>
+    <div>
+      <h2 id="contactTitle">Got an idea?</h2>
+      <p>A project, a collaboration, a question, or a strange idea that deserves a conversation. Send it my way.</p>
+      <ul id="links"><li><a href="mailto:farisdomain@gmail.com">farisdomain@gmail.com</a></li></ul>
     </div>
-
     <form id="contactForm" novalidate>
-      <div class="field"><label for="cName">Your name</label><input id="cName" name="name" autocomplete="name" maxlength="100" required placeholder="What should I call you?"></div>
-      <div class="field"><label for="cEmail">Your email</label><input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="you@example.com"></div>
-      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" rows="5" maxlength="3000" required placeholder="Tell me what’s on your mind…"></textarea></div>
-      <button class="btn btn-primary" type="submit" id="sendBtn" data-sound><span>Send message</span><svg><use href="#i-arrow"/></svg></button>
-      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Your message<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+      <button class="button" type="submit">Send message</button>
+      <p id="formStatus" role="status"></p>
     </form>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="footer-row">
-    <a class="logo" href="#top" data-sound aria-label="Back to top">FARIS<span>.</span></a>
-    <span class="tagline">Exploring. Building. Repeating.</span>
-    <button id="backTop" type="button">Back to top ↑</button>
-    <a class="admin-control" href="admin.html" aria-label="Open admin control">Admin <svg><use href="#i-arrow"/></svg></a>
-  </div>
-  <small>© 2026 Faris · Made with curiosity + caffeine.</small>
+<footer data-tone="home">
+  <p>© 2026 Salmanul Faris</p>
+  <a href="#top">Back to top</a>
+  <a href="admin.html">Admin</a>
 </footer>
 
-<!-- Ask NOVA -->
-<button class="ask nova-launch" id="askFaris" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="novaChat" data-sound><img src="assets/nova-head.webp" alt="" width="30" height="33" decoding="async"><span>Ask NOVA</span></button>
-
-<!-- Terminal -->
-<div class="modal modal-term" id="terminalModal" aria-hidden="true">
-  <div class="term" role="dialog" aria-modal="true" aria-labelledby="termTitle">
-    <div class="term-bar">
-      <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span id="termTitle">faris@portfolio:~$</span>
-      <button class="term-close" type="button" data-close aria-label="Close terminal"><svg><use href="#i-close"/></svg></button>
-    </div>
-    <div class="term-console" id="terminalConsole"></div>
-    <div class="term-status"><span>● Online</span><span>help · neofetch · accent rose · boot xiraf · Esc to close</span></div>
-  </div>
-</div>
-
-<!-- Arcade -->
-<div class="modal" id="arcadeModal" aria-hidden="true">
-  <div class="modal-box arcade-box" role="dialog" aria-modal="true" aria-labelledby="arcadeTitle">
-    <button class="close" type="button" data-close aria-label="Close arcade"><svg><use href="#i-close"/></svg></button>
-    <p class="label">Mini-games</p>
-    <h2 id="arcadeTitle">Arcade</h2>
-    <div class="arcade-hostwrap"><div id="arcadeHost"></div></div>
-  </div>
-</div>
-
-<!-- Blog reader -->
-<div class="modal" id="postModal" aria-hidden="true">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
-    <button class="close" type="button" data-close aria-label="Close note"><svg><use href="#i-close"/></svg></button>
-    <p class="label" id="postModalDate"></p>
-    <h2 id="postModalTitle"></h2>
-    <div class="post-body" id="postModalBody"></div>
-  </div>
-</div>
-
-<!-- NOVA chat -->
-<section class="nova-chat glass-xl" id="novaChat" role="dialog" aria-modal="false" aria-labelledby="novaChatTitle" hidden>
-  <header class="nc-head">
-    <span class="nova-av" aria-hidden="true"><img src="assets/nova-head.webp" alt="" width="150" height="165" loading="lazy" decoding="async"></span>
-    <span class="nova-id"><b id="novaChatTitle">NOVA</b><small>Answers only from this site’s own content</small></span>
-    <button class="nova-mini" id="ncExpand" type="button" aria-pressed="false" aria-label="Expand chat" title="Expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="nova-mini" id="ncClose" type="button" aria-label="Close chat"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-  </header>
-  <div class="nc-log" id="ncLog" role="log" aria-live="polite" aria-relevant="additions"></div>
-  <div class="nc-chips" id="ncChips" role="group" aria-label="Suggested questions"></div>
-  <form class="nc-form" id="ncForm" autocomplete="off">
-    <label class="sr-only" for="ncInput">Ask NOVA a question</label>
-    <input id="ncInput" name="q" maxlength="200" placeholder="Ask about Faris, projects, skills…" enterkeyhint="send">
-    <button class="nc-send" type="submit" aria-label="Send"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-  </form>
-  <p class="nc-note">NOVA is a structured assistant, not a live AI model: it answers from Faris’s own portfolio content and says so when it doesn’t know.</p>
-</section>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script type="module" src="js/main.js?v=41"></script>
+<script type="module" src="js/main.js?v=50"></script>
 </body>
 </html>
