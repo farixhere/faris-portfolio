@@ -51,6 +51,8 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .intro h1{font:700 clamp(2rem,4.6vw,4rem)/1.02 Display,system-ui,sans-serif;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
 .intro p{max-width:40ch;margin-bottom:20px}
+.intro h1 .name{display:block;font-size:max(1.15rem,.4em);letter-spacing:0;margin-bottom:.5em}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:2px solid var(--ink);border-radius:999px;
   background:var(--ink);color:var(--ground);font:700 1rem Text,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease)}
@@ -97,7 +99,7 @@ details[open]>summary{margin-bottom:10px}
 .block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 64px;align-items:start}
 .block>h2{font-size:clamp(2rem,4vw,3.2rem)}
 #now li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:22px 0;border-top:2px solid var(--ink)}
-#now h4{font:700 1.45rem/1.2 Display,system-ui,sans-serif}
+#now h3{font:700 1.45rem/1.2 Display,system-ui,sans-serif}
 #now p{grid-column:1/-1;grid-row:2}
 #now span{grid-column:2;grid-row:1;align-self:start;font-size:.9rem;font-weight:700;border:2px solid currentColor;border-radius:999px;padding:0 12px}
 #tools{display:flex;flex-wrap:wrap;gap:32px 64px}
@@ -146,3 +148,16 @@ footer p{align-self:center}
   :root{scroll-behavior:auto;transition:none}
   .button{transition:none}
 }
+
+/* ── Project pages ── */
+.page .project{min-height:92svh;padding-top:96px}
+.page .words h1{font:700 clamp(3.4rem,8.4vw,7.6rem)/.9 Display,system-ui,sans-serif;letter-spacing:-.025em;margin:0;max-width:100%;overflow-wrap:anywhere}
+.crumbs{display:flex;flex-wrap:wrap;gap:0 10px;font-size:.95rem}
+.crumbs li{display:flex;align-items:center;min-height:32px}
+.crumbs li+li::before{content:'/';margin-right:10px}
+.story{padding:clamp(48px,9vh,96px) var(--gutter);display:grid;gap:48px}
+.story section{display:grid;gap:16px;max-width:68ch}
+.story h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.story ul{display:flex;flex-wrap:wrap;gap:10px}
+.story section>ul li{border:2px solid currentColor;border-radius:999px;padding:2px 14px;font-weight:700}
+.story a{display:inline-flex;align-items:center;min-height:44px}
