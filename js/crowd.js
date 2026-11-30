@@ -110,7 +110,7 @@ export function createCrowd(canvas){
   const pointer = { x: -1e4, y: -1e4, force: 0 };
 
   function size(){
-    const d = Math.min(2, devicePixelRatio || 1);
+    const d = Math.min(1.5, devicePixelRatio || 1);   /* fewer pixels per frame, same look */
     vw = innerWidth; vh = innerHeight;
     canvas.width = vw * d; canvas.height = vh * d; g.setTransform(d, 0, 0, d, 0, 0);
   }

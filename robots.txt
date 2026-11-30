@@ -1,6 +1,7 @@
+# This site lives in a sub-folder of farixhere.github.io, so crawlers do not read this file
+# (robots.txt only counts at the root of a host). It is kept for a future custom domain.
+# The dashboard is kept out of search by its own noindex tag.
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /control.html
 
 Sitemap: https://farixhere.github.io/faris-portfolio/sitemap.xml

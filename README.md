@@ -4,7 +4,7 @@ The personal portfolio of Salmanul Faris, a BA Sociology student exploring AI an
 
 **Live site: https://farixhere.github.io/faris-portfolio/**
 
-[![The portfolio's opening screen: the name Faris spelled out in dots](assets/og.png)](https://farixhere.github.io/faris-portfolio/)
+[![The name Faris spelled out in dots, beside the name Salmanul Faris](assets/previews/salmanul-faris-portfolio.jpg)](https://farixhere.github.io/faris-portfolio/)
 
 ## Contents
 
@@ -42,7 +42,9 @@ Sociology studies people in groups, so the site is built around a crowd. Hundred
 - **Interactive crowd.** Dots move away from the cursor or a finger, and a tap or click pushes harder.
 - **Colour chapters.** The page changes colour to match the section in the middle of the screen.
 - **Live content.** Projects, bio, skills, current interests, notes and questions come from a database and are edited in a dashboard.
-- **Works without the database.** A saved copy of the content shows first, and stays if the database can't be reached.
+- **Readable without JavaScript.** All content is written into the HTML, so search engines and AI crawlers can read it.
+- **Project pages** for projects in development, each with its own address, title and preview image.
+- **Works without the database.** The built-in copy stays if the database can't be reached.
 - **Contact form** with input checks. If sending fails, it offers the email address instead.
 - **Phone friendly.** Fewer dots on narrow screens and layouts that stack.
 - **Accessibility.** Skip link, visible keyboard focus, labelled form fields, and still dots for people who prefer reduced motion.
@@ -58,7 +60,7 @@ Sociology studies people in groups, so the site is built around a crowd. Hundred
 | Fonts | Bricolage Grotesque and Instrument Sans, self-hosted |
 | Hosting | GitHub Pages |
 
-There is no framework, build step or package to install.
+There is no framework or package to install. One small Node script writes the content into the pages (see [Rebuild after editing](#rebuild-after-editing)).
 
 ## Run it locally
 
@@ -83,17 +85,24 @@ faris-portfolio/
 ├── index.html          Page markup and metadata
 ├── styles.css          Layout, type and colour chapters
 ├── js/
-│   ├── main.js         Renders content, colours and the contact form
+│   ├── main.js         Live updates, colours and the contact form
+│   ├── render.js       Turns content into HTML (browser and build)
+│   ├── snapshot.js     Generated copy of the content
+│   ├── project.js      Dots on project pages
 │   ├── crowd.js        Dot engine and project shapes
-│   └── content.js      Database reads, message sending, saved content
+│   └── content.js      Database reads and message sending
+├── projects/           Generated project pages
+├── scripts/build.mjs   Builds the pages from the content
+├── package.json        Shortcuts for the build
+├── .github/workflows/  "Rebuild pages from content" action
 ├── admin.html          Content dashboard
 ├── admin.js            Dashboard logic
 ├── admin.css           Dashboard styles
 ├── control.html        Redirects to admin.html
 ├── 404.html            Not-found page
-├── assets/             Icons, social preview image, fonts and font licences
-├── robots.txt          Search engine rules
-├── sitemap.xml         Sitemap
+├── assets/             Icons, preview images, fonts and font licences
+├── robots.txt          Crawler rules (ignored while the site is in a sub-folder)
+├── sitemap.xml         Generated sitemap
 ├── googlee5b5f3bc0c2bbc7c.html   Google site verification
 └── .nojekyll           Tells GitHub Pages to serve files as they are
 ```
@@ -102,10 +111,10 @@ faris-portfolio/
 
 **Loading**
 
-1. `main.js` draws the page from `SNAPSHOT`, the saved content in `content.js`.
+1. The HTML already contains the content, written by the build.
 2. Once the display font is ready, the crowd starts.
 3. Each database table is requested separately, with an 8-second limit.
-4. Only sections whose visible content differs are redrawn. A table that fails keeps its saved content.
+4. Only sections that differ from `snapshot.js` are redrawn. A table that fails keeps the built-in content.
 
 **The crowd** (`crowd.js`)
 
@@ -152,11 +161,18 @@ The dashboard still has **Hero image URL** and the skill **Icon**. The current d
 
 ### Text that lives in the code
 
-The headline, introduction, education line, beginner note, section headings and contact invitation are in `index.html`.
+The headline, introduction, education line, beginner note, section headings and contact invitation are in `index.html`. Don't edit anything between `<!--build:…-->` markers: the build overwrites it. Search titles, the home description and the confirmed profile links are at the top of `scripts/build.mjs`. The short factual questions are in `js/render.js`.
 
-### Keep the saved copy fresh
+### Rebuild after editing
 
-Dashboard edits don't update `SNAPSHOT`. After a big change, copy the new content into `js/content.js`, or visitors will briefly see the old version while the database loads.
+Dashboard edits show to visitors straight away, but search engines read the built HTML. After editing:
+
+- **On GitHub:** Actions → **Rebuild pages from content** → **Run workflow**.
+- **Or on your computer** (Node 20 or newer): `npm run build`, then commit the changes. `npm run build:offline` rebuilds from `snapshot.js` without reading the database.
+
+The build stops without changing anything if a table can't be read. A project gets its own page when its status isn't a concept and **Details** has more than 150 characters. Changing a slug changes that page's address, so avoid it once the page is published.
+
+For a new project's preview image, add `assets/previews/<slug>-project-by-salmanul-faris.jpg` (1200 × 630) and rebuild. Without one, the home preview is used.
 
 ## Customising the design
 
@@ -187,7 +203,7 @@ A new project is drawn as its first letter. To give a project called *Orbita* it
    },
    ```
 
-2. In `js/main.js`, add the name to `TONES`:
+2. In `js/render.js`, add the name to `TONES`. For its project page, also add it to the list in `projectPage` in `scripts/build.mjs`:
 
    ```js
    const TONES = ['festora', 'mewwo', 'echo', 'lumen', 'proofcheck', 'orbita'];
@@ -217,18 +233,18 @@ The site uses these Supabase tables:
 
 Row-Level Security allows changes only to the signed-in account whose email matches `profile.admin_email`.
 
-**Using your own Supabase project:** this repository has no database setup script. Create the tables and policies above (each table also needs an `id`; `profile` uses the row with `id = 1`), then replace the project URL and publishable key in both `js/content.js` and `admin.js`. Replace the admin username and email at the top of `admin.js`, and the saved content in `content.js`.
+**Using your own Supabase project:** this repository has no database setup script. Create the tables and policies above (each table also needs an `id`; `profile` uses the row with `id = 1`), then replace the project URL and publishable key in both `js/content.js` and `admin.js`. Replace the admin username and email at the top of `admin.js`, then run `npm run build`.
 
 ## Deployment
 
 The site is served by GitHub Pages at the address above.
 
 1. Make changes on a branch.
-2. If you edited CSS or JavaScript, raise the version number (`?v=50`) in `index.html`, `404.html` and the imports at the top of `js/main.js`, so browsers fetch the new files.
+2. If you edited CSS or JavaScript, raise the version number (`?v=60`): search the project for it, change `V` in `scripts/build.mjs`, and rebuild.
 3. Open a pull request and merge it into `main`.
 4. Wait a few minutes, then reload the live site.
 
-To publish your own copy, enable Pages under the repository's **Settings → Pages**. Then update the site address in `index.html`, `404.html`, `robots.txt` and `sitemap.xml`, and replace or remove the Google verification file.
+To publish your own copy, enable Pages under the repository's **Settings → Pages**. Then update the site address in `404.html`, `robots.txt` and `scripts/build.mjs`, rebuild, and replace or remove the Google verification file.
 
 ## Testing checklist
 
@@ -248,7 +264,7 @@ There are no automated tests in the repository. Check these before merging:
 | Problem | Likely cause and fix |
 | --- | --- |
 | Blank sections or no dots locally | You opened the file directly. Use a local server. |
-| Old content flashes before new | `SNAPSHOT` is out of date. |
+| Old content flashes before new | The pages are out of date. Rebuild them. |
 | Dashboard edits never appear | The database request is failing. Check the browser's Network tab and that the Supabase project is active. |
 | Style or script changes don't show | Cached files. Raise the version number or hard-refresh. |
 | A project image is ignored | The URL doesn't match the image rules above. |
@@ -260,14 +276,15 @@ There are no automated tests in the repository. Check these before merging:
 - Never commit a service-role key, database password or other secret.
 - Use a strong, unique password for the admin account.
 - Text from the database is escaped before display, and project links must be web addresses.
-- `robots.txt` and `noindex` keep the dashboard out of search results. They do not restrict access.
+- A `noindex` tag keeps the dashboard out of search results. It does not restrict access.
 
 ## Known limitations
 
 - The `profile` table is publicly readable, including `admin_email`, and `admin.js` contains the admin sign-in name and email.
 - The contact form has no spam protection.
 - The dashboard loads the Supabase library and its fonts from outside services.
-- The dots need JavaScript. Without it, visitors see the main text and a link to GitHub, but no projects.
+- The dots need JavaScript. Without it, all text and links still show.
+- The pages are only as fresh as the last rebuild.
 
 ## Credits
 
