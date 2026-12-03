@@ -63,6 +63,8 @@ function meta({ title, description, path, image, imageAlt, type = 'website' }){
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${NAME}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://zrcfulryxnwffdlpudxo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="${link}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${NAME}">
